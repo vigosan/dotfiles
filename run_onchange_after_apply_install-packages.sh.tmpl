@@ -28,10 +28,9 @@ if [ -f "$HOME/Brewfile" ]; then
   TMPFILE=$(mktemp)
   trap 'rm -f "$TMPFILE"' EXIT
   grep -v "^mas " "$HOME/Brewfile" > "$TMPFILE"
-  # --no-lock avoids writing Brewfile.lock.json into $HOME. A single failing
-  # formula (e.g. an untrusted tap) must not abort the whole bootstrap, so we
-  # tolerate a non-zero exit and report it instead.
-  if ! brew bundle --no-lock --file="$TMPFILE"; then
+  # A single failing formula (e.g. an untrusted tap) must not abort the whole
+  # bootstrap, so we tolerate a non-zero exit and report it instead.
+  if ! brew bundle --file="$TMPFILE"; then
     echo "⚠️  Some Brewfile entries failed to install (see output above)."
     echo "   Fix them and re-run: brew bundle --file=~/Brewfile"
   fi
