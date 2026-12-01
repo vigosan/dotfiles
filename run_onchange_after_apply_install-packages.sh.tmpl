@@ -137,6 +137,7 @@ defaults write NSGlobalDomain NSTableViewDefaultSizeMode -int 2
 
 # Trackpad
 defaults write com.apple.AppleMultitouchTrackpad "TrackpadThreeFingerDrag" -bool "true" # Drag windows with 3 fingers
+defaults write com.apple.AppleMultitouchTrackpad Clicking -bool "true" # Tap to click
 defaults write com.apple.driver.AppleBluetoothMultitouch.trackpad Clicking -bool "true" # Tap to click
 defaults -currentHost write NSGlobalDomain com.apple.mouse.tapBehavior -int "1" # Tap to click
 defaults write NSGlobalDomain com.apple.mouse.tapBehavior -int "1" # Tap to click
