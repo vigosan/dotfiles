@@ -143,4 +143,8 @@ fpath=("{{ .chezmoi.homeDir }}/.local/share/zsh/site-functions" $fpath)
 ### MANAGED BY RANCHER DESKTOP START (DO NOT EDIT)
 export PATH="{{ .chezmoi.homeDir }}/.rd/bin:$PATH"
 ### MANAGED BY RANCHER DESKTOP END (DO NOT EDIT)
+{{- else }}
+
+# Added by Kiri: its docker and kiri commands (kiri setup --uninstall removes this)
+case ":$PATH:" in *":$HOME/.kiri/bin:"*) ;; *) export PATH="$PATH:$HOME/.kiri/bin" ;; esac
 {{- end }}
