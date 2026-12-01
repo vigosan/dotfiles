@@ -1,14 +1,14 @@
 #!/bin/bash
 {{ template "brew-env.sh" . }}
 
-if [ -z "$OP" ] || ! "$OP" account list &>/dev/null 2>&1; then
-  echo "⚠️  1Password CLI not authenticated — skipping certificate install."
-  echo "   Sign in with 'op signin' and run: chezmoi apply"
+if security find-identity -v | grep -q "GOZALBES SANCHIS VICENT - 20440409X"; then
+  echo "Certificate already installed."
   exit 0
 fi
 
-if security find-identity -v | grep -q "GOZALBES SANCHIS VICENT - 20440409X"; then
-  echo "Certificate already installed."
+if [ -z "$OP" ] || ! "$OP" account list &>/dev/null 2>&1; then
+  echo "⚠️  1Password CLI not authenticated — skipping certificate install."
+  echo "   Sign in with 'op signin' and run: chezmoi apply"
   exit 0
 fi
 
