@@ -73,8 +73,7 @@ if [ -n "$OP" ]; then
       chezmoi apply
     else
       echo "⚠️  1Password not signed in — secrets in ~/.zshrc.secrets NOT loaded."
-      echo "💡 Open the 1Password app, enable Settings → Developer →"
-      echo "   'Integrate with 1Password CLI', then run: chezmoi apply"
+      echo "💡 Sign in and apply with: eval \$(op signin) && chezmoi apply"
     fi
   fi
 else

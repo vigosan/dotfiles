@@ -8,7 +8,7 @@ fi
 
 if [ -z "$OP" ] || ! "$OP" account list &>/dev/null 2>&1; then
   echo "⚠️  1Password CLI not authenticated — skipping certificate install."
-  echo "   Sign in with 'op signin' and run: chezmoi apply"
+  echo "   Sign in and apply with: eval \$(op signin) && chezmoi apply"
   exit 0
 fi
 
