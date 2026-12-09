@@ -38,6 +38,17 @@ alias groh='git reset origin/$(git_current_branch) --hard'
 alias gl='git log --oneline'
 
 # ============================================================================
+# Chezmoi
+# ============================================================================
+
+function chezmoi() {
+  if [[ $1 == (apply|update) ]] && ! op whoami &> /dev/null; then
+    eval "$(op signin)" || return 1
+  fi
+  command chezmoi "$@"
+}
+
+# ============================================================================
 # Claude CLI Aliases
 # ============================================================================
 
