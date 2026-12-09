@@ -89,7 +89,7 @@ chezmoi managed         # List managed files
 - Mac App Store apps (manual install required)
 
 **Profile-specific packages:**
-- **Work profile**: Postman (API development)
+- **Work profile**: Slack
 - **Personal profile**: Audacity (audio editing), Soulseek (music)
 
 **Mac App Store apps:**
