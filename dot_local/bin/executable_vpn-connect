@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+export OP_BIOMETRIC_UNLOCK_ENABLED=true
+
 VPN_BIN="/opt/cisco/secureclient/bin/vpn"
 GUI_PATTERN="Cisco Secure Client.app/Contents/MacOS/Cisco Secure Client$"
 CONFIG_FILE="${VPN_CONNECT_CONFIG:-$HOME/.config/vpn-connect/config}"
@@ -160,9 +162,17 @@ status() {
   ok "connected to $server (up $duration)"
 }
 
+ensure_op_session() {
+  op read "$OP_REF/username" >/dev/null 2>&1 && return 0
+  info "signing in to 1Password"
+  eval "$(op signin)" || { fail "1Password sign-in failed"; exit 1; }
+  op read "$OP_REF/username" >/dev/null 2>&1 || { fail "1Password sign-in failed"; exit 1; }
+}
+
 start() {
   require_tools
   load_config
+  ensure_op_session
   connect "$1"
 }
 
